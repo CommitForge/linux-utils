@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "linux-utils.local-agent",
+  "version": "1.0.0",
+  "entrypoints": {
+    "ai-manager": "manage-agent.sh",
+    "ai-installer": "install-agent.sh",
+    "ai-restrict": "restrict-agent.sh",
+    "ai-monitor": "agent-monitor.py",
+    "ai-operations": "agent-operations.py",
+    "webui": "webui-api.py"
+  },
+  "interactive": [
+    "ai-installer",
+    "ai-restrict.configure",
+    "ai-restrict.open",
+    "ai-restrict.code",
+    "ai-restrict.discard",
+    "ai-manager.uninstall"
+  ],
+  "requirements": [
+    "Linux x86_64",
+    "Python 3",
+    "Bash",
+    "Docker Engine >=28",
+    "compatible accelerator driver for GPU modes"
+  ],
+  "backends": [
+    "amd",
+    "nvidia",
+    "cpu"
+  ],
+  "discovery": {
+    "repoRelative": "scripts/ai/local-agent",
+    "configurationRequired": [
+      "webui.compose-file"
+    ],
+    "privateState": "HOME/.local/share/mint-local-agent-v1"
+  },
+  "approvedHeadless": [
+    "ai-restrict.open"
+  ]
+}

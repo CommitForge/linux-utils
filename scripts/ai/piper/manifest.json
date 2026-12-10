@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "linux-utils.piper",
+  "version": "1.0.0",
+  "entrypoints": {"piper-manager": "manage-piper.py"},
+  "group": "AI",
+  "section": "Speech",
+  "commands": {
+    "install": "mutation: build/download/start",
+    "start": "mutation: start speech service",
+    "stop": "mutation: stop speech service",
+    "status": "read-only: container status and health",
+    "speak": "mutation: write audio to explicit nonexisting output file"
+  },
+  "formats": ["mp3", "wav"],
+  "device": "cpu",
+  "defaultVoice": "en_US-ljspeech-high",
+  "defaultListener": "127.0.0.1:10200",
+  "api": ["GET /health", "POST /synthesize", "POST /v1/audio/speech"]
+}

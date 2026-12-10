@@ -1,0 +1,29 @@
+version: "2.4"
+services:
+  piper:
+    build: .
+    image: linuxutils/piper-local:1.9.0
+    user: "${PIPER_UID:-1000}:${PIPER_GID:-1000}"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PIPER_PORT:-10200}:10200"
+    volumes:
+      - "${PIPER_VOICES_DIR:?Set PIPER_VOICES_DIR}:/voices:ro"
+    environment:
+      PIPER_VOICE: "${PIPER_VOICE:-en_US-ljspeech-high}"
+      PIPER_THREADS: "2"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2
+    pids_limit: 128
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10200/health',timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3

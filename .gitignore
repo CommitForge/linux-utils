@@ -1,0 +1,29 @@
+# Private editor/agent state and generated caches
+.codex
+.cline
+__pycache__/
+*.pyc
+# Runtime inputs and generated reports belong outside the checkout.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Private runtime reports/configuration; never publish photo indexes
+.local/
+photo-reports/
+
+# Machine-local AI/dashboard state and backup artifacts
+.local-state/
+work-checkpoints/
+*.dump
+*.zip
+*.pdf
+*.log
+application-local.properties
+scripts-local.properties

@@ -1,0 +1,7 @@
+piper-tts==1.9.0
+onnxruntime==1.32.0
+numpy==2.5.5
+protobuf==7.37.0
+flatbuffers==25.12.19
+packaging==26.4
+pathvalidate==3.3.1

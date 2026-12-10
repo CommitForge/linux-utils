@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "groups": [
+    {
+      "label": "AI",
+      "scriptKeys": [
+        "ai-manager",
+        "ai-monitor",
+        "ai-operations",
+        "ai-installer"
+      ],
+      "sections": [
+        {
+          "label": "Status",
+          "operations": [
+            "ai.status",
+            "ai.readings",
+            "ai.resources",
+            "ai.protection",
+            "ai.cache-status"
+          ]
+        },
+        {
+          "label": "Models",
+          "operations": [
+            "ai.models",
+            "ai.catalog",
+            "ai.select",
+            "ai.load",
+            "ai.install",
+            "ai.remove"
+          ]
+        },
+        {
+          "label": "Resources",
+          "operations": [
+            "ai.context",
+            "ai.cache",
+            "ai.cpu",
+            "ai.memory",
+            "ai.budget",
+            "ai.benchmark",
+            "ai.apply-cache",
+            "ai.apply-context"
+          ]
+        },
+        {
+          "label": "Services & setup",
+          "operations": [
+            "ai.start",
+            "ai.stop",
+            "ai.setup",
+            "ai.cleanup"
+          ]
+        },
+        {
+          "label": "Updates",
+          "operations": [
+            "ai.latest-release",
+            "ai.check-update"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Workspace",
+      "scriptKeys": [
+        "ai-restrict"
+      ],
+      "sections": [
+        {
+          "label": "Open a project",
+          "operations": [
+            "workspace.open-readonly-direct",
+            "workspace.open-write-direct",
+            "workspace.open-readonly-ram",
+            "workspace.open-write-ram"
+          ]
+        },
+        {
+          "label": "Current workspace",
+          "operations": [
+            "workspace.status",
+            "workspace.check",
+            "workspace.editor",
+            "workspace.stop",
+            "workspace.finish"
+          ]
+        },
+        {
+          "label": "Setup & context",
+          "operations": [
+            "workspace.create",
+            "workspace.context"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "WebUI",
+      "scriptKeys": [
+        "webui-manager"
+      ],
+      "sections": [
+        {
+          "label": "WebUI",
+          "operations": [
+            "webui.status",
+            "webui.start",
+            "webui.stop",
+            "webui.check-update",
+            "webui.update"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "System",
+      "scriptKeys": [
+        "firmware",
+        "cpu-core",
+        "ramdisk"
+      ],
+      "sections": [
+        {
+          "label": "Hardware & memory",
+          "operations": [
+            "system.firmware",
+            "system.cores",
+            "system.ramdisk"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Files",
+      "scriptKeys": [
+        "file-compare",
+        "file-round"
+      ],
+      "sections": [
+        {
+          "label": "Compare & read",
+          "operations": [
+            "files.compare",
+            "files.round"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Photos",
+      "scriptKeys": [
+        "photo-discovery",
+        "photo-organizer"
+      ],
+      "sections": [
+        {
+          "label": "Find & organize",
+          "operations": [
+            "photos.discover",
+            "photos.organize-preview",
+            "photos.organize"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Security",
+      "scriptKeys": [
+        "security-ips"
+      ],
+      "sections": [
+        {
+          "label": "Access logs",
+          "operations": [
+            "security.review",
+            "security.save"
+          ]
+        }
+      ]
+    }
+  ],
+  "suggestions": {
+    "input.context": [
+      "32768",
+      "65536",
+      "131072",
+      "262144",
+      "524288",
+      "1048576"
+    ],
+    "input.size": [
+      "1",
+      "2",
+      "4",
+      "8"
+    ],
+    "input.cpus": [
+      "2",
+      "4",
+      "6",
+      "8"
+    ],
+    "input.duration": [
+      "5",
+      "10",
+      "30",
+      "60"
+    ],
+    "input.budget": [
+      "auto",
+      "16",
+      "24",
+      "32"
+    ],
+    "input.reserve": [
+      "8",
+      "12",
+      "16",
+      "24"
+    ]
+  }
+}
